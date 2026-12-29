@@ -1,0 +1,44 @@
+# Visual Studio / editor user state
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET / MSBuild build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.pdb
+*.log
+*.tmp
+*.cache
+
+# Native CMake / vcpkg build output
+native/build/
+native/out/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Installer build output and packaged artifacts
+artifacts/
+*.msi
+*.msp
+*.msm
+*.wixpdb
+*.wixobj
+installer/bin/
+installer/obj/
+installer/bootstrapper/bin/
+installer/bootstrapper/obj/
+
+# OS / tooling junk
+.DS_Store
+Thumbs.db
+Desktop.ini

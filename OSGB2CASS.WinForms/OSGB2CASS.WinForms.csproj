@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <Target Name="CopyNativeParserRuntime" AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)\..\native\build\Release\osgb2cass_engine.exe')">
+    <ItemGroup>
+      <NativeParserRuntime Include="$(MSBuildProjectDirectory)\..\native\build\Release\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(NativeParserRuntime)"
+          DestinationFiles="@(NativeParserRuntime->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyMsvcRuntime" AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)\..\native\msvc-runtime')">
+    <ItemGroup>
+      <MsvcRuntimeDll Include="$(MSBuildProjectDirectory)\..\native\msvc-runtime\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(MsvcRuntimeDll)"
+          DestinationFolder="$(OutDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyMsvcRuntimeToPublish" AfterTargets="Publish"
+          Condition="Exists('$(MSBuildProjectDirectory)\..\native\msvc-runtime')">
+    <ItemGroup>
+      <MsvcRuntimeDllForPublish Include="$(MSBuildProjectDirectory)\..\native\msvc-runtime\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(MsvcRuntimeDllForPublish)"
+          DestinationFolder="$(PublishDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyNativeParserRuntimeToPublish" AfterTargets="Publish"
+          Condition="Exists('$(MSBuildProjectDirectory)\..\native\build\Release\osgb2cass_engine.exe')">
+    <ItemGroup>
+      <NativeParserRuntimeForPublish Include="$(MSBuildProjectDirectory)\..\native\build\Release\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(NativeParserRuntimeForPublish)"
+          DestinationFiles="@(NativeParserRuntimeForPublish->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

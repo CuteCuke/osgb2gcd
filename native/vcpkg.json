@@ -1,0 +1,8 @@
+{
+  "name": "osgb2cass-engine",
+  "version-string": "1.0.0",
+  "dependencies": [
+    { "name": "osg", "features": ["plugins"] },
+    "gdal"
+  ]
+}

@@ -1,0 +1,12 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <OutputType>Bundle</OutputType>
+    <OutputName>OSGB2CASS-Setup-x64</OutputName>
+    <Platform>x64</Platform>
+    <MsiPath Condition="'$(MsiPath)' == ''">$(MSBuildProjectDirectory)\..\bin\x64\Release\OSGB2CASS-Setup-x64.msi</MsiPath>
+    <DefineConstants>MsiPath=$(MsiPath)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Bal.wixext" Version="6.0.2" />
+  </ItemGroup>
+</Project>

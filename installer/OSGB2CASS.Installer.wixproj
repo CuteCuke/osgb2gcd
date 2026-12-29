@@ -1,0 +1,12 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <OutputName>OSGB2CASS-Setup-x64</OutputName>
+    <Platform>x64</Platform>
+    <DefaultCulture>zh-CN</DefaultCulture>
+    <DefaultItemExcludes>$(DefaultItemExcludes);bootstrapper\**</DefaultItemExcludes>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildProjectDirectory)\..\artifacts\publish</PublishDir>
+    <OdaSourceDir Condition="'$(OdaSourceDir)' == ''">C:\Program Files\ODA\ODAFileConverter 27.11.0</OdaSourceDir>
+    <DefineConstants>PublishDir=$(PublishDir);OdaSourceDir=$(OdaSourceDir)</DefineConstants>
+  </PropertyGroup>
+</Project>
